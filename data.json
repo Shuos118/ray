@@ -50,7 +50,7 @@
       "title": "Auto USB MTP",
       "category": "lsposed",
       "links": [
-        { "label": "迅雷", "icon": "xunlei", "url": "https://pan.xunlei.com/s/VP7SXP-mDhGdDWIJDrYAXbcDA1", "variant": "primary" },
+        { "label": "迅雷", "icon": "xunlei", "url": "https://pan.xunlei.com/s/VP7V2Kwe9AOLsxd2VRU5yMTTA1?pwd=hsm2#", "variant": "primary" },
         { "label": "GitHub", "icon": "github", "url": "https://github.com/Shuos118/Auto-USB-MTP" }
       ]
     },
