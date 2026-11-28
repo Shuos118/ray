@@ -1,0 +1,66 @@
+{
+  "site": {
+    "brand": "ray",
+    "title": "ray的个人主页",
+    "subtitle": "个人主页",
+    "lede": "同步 GitHub 更新",
+    "lede_tw": "同步 GitHub 更新",
+    "lede_en": "Synced from GitHub",
+    "lede_ja": "GitHub から同期",
+    "lede_ko": "GitHub에서 동기화",
+    "lede_de": "Von GitHub synchronisiert",
+    "lede_fr": "Synchronisé depuis GitHub",
+    "lede_es": "Sincronizado desde GitHub",
+    "lede_ru": "Синхронизируется с GitHub",
+    "lede_pt": "Sincronizado do GitHub"
+  },
+
+  "categories": [
+    { "id": "magisk", "name": "Magisk模块" },
+    { "id": "lsposed", "name": "LSPosed模块" }
+  ],
+
+  "places": [
+    { "name": "GitHub", "url": "https://github.com/Shuos118" }
+  ],
+
+  "social": [
+    { "name": "酷安", "url": "https://www.coolapk.com/u/43564065" },
+    { "name": "Telegram", "url": "https://t.me/ray_shuo" }
+  ],
+
+  "items": [
+    {
+      "title": "Ads kill",
+      "category": "lsposed",
+      "links": [
+        { "label": "迅雷", "icon": "xunlei", "url": "https://pan.xunlei.com/s/VP7S9mo28ny-fOep32dvAbY0A1?pwd=8gig#", "variant": "primary" },
+        { "label": "GitHub", "icon": "github", "url": "https://github.com/Shuos118/Ads-kill" }
+      ]
+    },
+    {
+      "title": "Auto USB",
+      "category": "magisk",
+      "links": [
+        { "label": "迅雷", "icon": "xunlei", "url": "https://pan.xunlei.com/s/VP7S9m64opdT6NFHhuJ64gzqA1?pwd=ke9z#", "variant": "primary" },
+        { "label": "GitHub", "icon": "github", "url": "https://github.com/Shuos118/Auto-USB" }
+      ]
+    },
+    {
+      "title": "Auto USB MTP",
+      "category": "lsposed",
+      "links": [
+        { "label": "迅雷", "icon": "xunlei", "url": "https://pan.xunlei.com/s/VP7SXP-mDhGdDWIJDrYAXbcDA1", "variant": "primary" },
+        { "label": "GitHub", "icon": "github", "url": "https://github.com/Shuos118/Auto-USB-MTP" }
+      ]
+    },
+    {
+      "title": "ADB Disabler",
+      "category": "magisk",
+      "links": [
+        { "label": "迅雷", "icon": "xunlei", "url": "https://pan.xunlei.com/s/VP7S9k_9jHCGceL4zKFWToqfA1?pwd=jmyt#", "variant": "primary" },
+        { "label": "GitHub", "icon": "github", "url": "https://github.com/Shuos118/ADB-Disabler" }
+      ]
+    }
+  ]
+}
