@@ -198,10 +198,9 @@ html[data-theme="dark"] .chip[aria-selected="true"]{background:var(--card-2);box
 /* ================= language panel ================= */
 .lang-wrap{position:relative;pointer-events:auto}
 .lang-panel{
-  position:absolute;top:calc(100% + 8px);left:0;z-index:75;
-  width:196px;max-height:min(70vh,460px);overflow-y:auto;-webkit-overflow-scrolling:touch;
-  scrollbar-width:none;-ms-overflow-style:none;
-  background:var(--card);border-radius:28px;padding:8px;
+  position:absolute;top:calc(100% + 6px);left:0;z-index:75;
+  width:168px;
+  background:var(--card);border-radius:22px;padding:6px;overflow:hidden;
   box-shadow:0 12px 36px rgba(0,0,0,.18), 0 0 0 .5px var(--line);
   opacity:0;transform:translateY(-6px) scale(.97);transform-origin:top left;
   pointer-events:none;
@@ -209,16 +208,24 @@ html[data-theme="dark"] .chip[aria-selected="true"]{background:var(--card-2);box
 }
 .lang-panel.on{opacity:1;transform:none;pointer-events:auto}
 .lang-panel::-webkit-scrollbar{display:none;width:0;height:0}
-.lang-panel-title{font-size:11px;color:var(--text-3);font-weight:500;padding:5px 10px 6px}
+.lang-scroll{
+  max-height:168px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;-ms-overflow-style:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 18px),transparent);
+  mask-image:linear-gradient(to bottom,#000 calc(100% - 18px),transparent);
+}
+.lang-scroll::-webkit-scrollbar{display:none;width:0;height:0}
+.lang-scroll.at-end{-webkit-mask-image:none;mask-image:none}
+.lang-panel-title{font-size:10px;color:var(--text-3);font-weight:500;padding:4px 9px 5px}
 .lang-row{
-  display:flex;align-items:center;gap:8px;width:100%;height:34px;padding:0 10px;
-  border-radius:16px;font-size:13px;text-align:left;color:var(--text);transition:background .14s;
+  display:flex;align-items:center;gap:6px;width:100%;height:30px;padding:0 9px;
+  border-radius:12px;font-size:12px;text-align:left;color:var(--text);transition:background .14s;
 }
 .lang-row:hover{background:var(--fill)}
 .lang-row:active{background:var(--fill-2)}
 .lang-row .native{flex:1}
-.lang-row .code{font-size:10px;color:var(--text-3)}
-.lang-row svg{width:14px;height:14px;flex:none;stroke:var(--accent);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.lang-row .code{font-size:9px;color:var(--text-3)}
+.lang-row svg{width:12px;height:12px;flex:none;stroke:var(--accent);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
 .lang-row[aria-selected="true"]{color:var(--accent);font-weight:600}
 .lang-row[aria-selected="true"] svg{opacity:1}
 
@@ -252,7 +259,9 @@ html[data-theme="dark"] .chip[aria-selected="true"]{background:var(--card-2);box
     </button>
     <div class="lang-panel" id="langPanel" role="listbox" aria-label="选择语言">
       <div class="lang-panel-title" id="langPanelTitle">选择语言</div>
-      <div id="langList"></div>
+      <div class="lang-scroll">
+        <div id="langList"></div>
+      </div>
     </div>
   </div>
   <button class="fab" id="themeBtn" type="button" aria-label="切换深浅色">
@@ -513,6 +522,14 @@ function renderLangSheet() {
       <span class="code">${esc(l.id === "auto" ? "" : l.id)}</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
     </button>`).join("");
+
+  /* 滚到底部时去掉渐隐遮罩，避免最后一项发灰 */
+  const sc = document.querySelector(".lang-scroll");
+  if (sc) {
+    const sync = () => sc.classList.toggle("at-end", sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2);
+    sc.addEventListener("scroll", sync, { passive: true });
+    requestAnimationFrame(sync);
+  }
 }
 function setLang(id) {
   langMode = id;
