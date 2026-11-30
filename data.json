@@ -17,7 +17,8 @@
 
   "categories": [
     { "id": "magisk", "name": "Magisk模块" },
-    { "id": "lsposed", "name": "LSPosed模块" }
+    { "id": "lsposed", "name": "LSPosed模块" },
+    { "id": "dsh", "name": "DSH插件" }
   ],
 
   "places": [
@@ -50,7 +51,7 @@
       "title": "Auto USB MTP",
       "category": "lsposed",
       "links": [
-        { "label": "迅雷", "icon": "xunlei", "url": "https://pan.xunlei.com/s/VP7V2Kwe9AOLsxd2VRU5yMTTA1?pwd=hsm2#", "variant": "primary" },
+        { "label": "迅雷", "icon": "xunlei", "url": "https://pan.xunlei.com/s/VP7SXP-mDhGdDWIJDrYAXbcDA1", "variant": "primary" },
         { "label": "GitHub", "icon": "github", "url": "https://github.com/Shuos118/Auto-USB-MTP" }
       ]
     },
@@ -60,6 +61,14 @@
       "links": [
         { "label": "迅雷", "icon": "xunlei", "url": "https://pan.xunlei.com/s/VP7S9k_9jHCGceL4zKFWToqfA1?pwd=jmyt#", "variant": "primary" },
         { "label": "GitHub", "icon": "github", "url": "https://github.com/Shuos118/ADB-Disabler" }
+      ]
+    },
+    {
+      "title": "DSH Magpie Win",
+      "category": "dsh",
+      "links": [
+        { "label": "npm", "icon": "npm", "url": "https://www.npmjs.com/package/dsh-magpie-win", "variant": "primary" },
+        { "label": "GitHub", "icon": "github", "url": "https://github.com/Shuos118/DSH-Magpie-Win" }
       ]
     }
   ]

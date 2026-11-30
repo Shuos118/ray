@@ -169,6 +169,8 @@ html[data-theme="dark"] .chip[aria-selected="true"]{background:var(--card-2);box
 .dl:active{transform:scale(.96)}
 .dl.primary{background:var(--accent);color:#fff;box-shadow:0 3px 10px rgba(52,130,255,.26)}
 .dl.primary:hover{background:var(--accent-press)}
+.dl.npm{background:#CB3837;color:#fff;box-shadow:0 3px 10px rgba(203,56,55,.28)}
+.dl.npm:hover{background:#B93030}
 .dl.ghost{background:none;color:var(--accent);padding:0 2px;min-width:0}
 .dl.ghost:hover{background:var(--accent-soft)}
 .dl-arrow{opacity:.7;font-size:11px}
@@ -319,7 +321,8 @@ const DEFAULT_DATA = {
   ],
   categories: [
     { id: "magisk", name: "Magisk模块" },
-    { id: "lsposed", name: "LSPosed模块" }
+    { id: "lsposed", name: "LSPosed模块" },
+    { id: "dsh", name: "DSH插件" }
   ],
   places: [
     { name: "GitHub", url: "https://github.com/Shuos118" }
@@ -344,6 +347,11 @@ const DEFAULT_DATA = {
       title: "ADB Disabler",
       category: "magisk",
       links: [{ label: "迅雷", icon: "xunlei", url: "https://pan.xunlei.com/s/VP7S9k_9jHCGceL4zKFWToqfA1?pwd=jmyt#", variant: "primary" }, { label: "GitHub", icon: "github", url: "https://github.com/Shuos118/ADB-Disabler" }]
+    },
+    {
+      title: "DSH Magpie Win",
+      category: "dsh",
+      links: [{ label: "npm", icon: "npm", url: "https://www.npmjs.com/package/dsh-magpie-win", variant: "primary" }, { label: "GitHub", icon: "github", url: "https://github.com/Shuos118/DSH-Magpie-Win" }]
     }
   ]
 };
@@ -359,6 +367,15 @@ const ICONS = {
       <path d="M12 3.6v10.6"/>
       <path d="M7.6 10 12 14.4 16.4 10"/>
       <path d="M4.2 17.4v1.4a2.2 2.2 0 0 0 2.2 2.2h11.2a2.2 2.2 0 0 0 2.2-2.2v-1.4"/>
+    </svg>`,
+  /* npm 官方标识：红底白字 */
+  /* npm 标识：∏ 形三边（左柱加厚 + 顶横 + 右柱，底部敞开） */
+  npm: `<svg viewBox="0 0 13 12" style="width:12px;height:11px" aria-hidden="true">
+      <g fill="currentColor">
+        <rect x="0.4" y="0.6" width="5.2" height="10.8"/>
+        <rect x="0.4" y="0.6" width="12.2" height="2.2"/>
+        <rect x="9.7" y="0.6" width="2.9" height="10.8"/>
+      </g>
     </svg>`,
   /* GitHub 猫头（Octicons mark-github 16px 路径） */
   github: `<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -621,7 +638,7 @@ function cardHTML(it, i) {
   const links = (it.links || []).map(l => {
     const ico = (l.icon && ICONS[l.icon]) ? `<span class="dl-ico">${ICONS[l.icon]}</span>` : "";
     const tail = l.icon ? "" : (l.variant === "primary" ? `<span class="dl-arrow" aria-hidden="true">↓</span>` : `<span class="dl-arrow" aria-hidden="true">↗</span>`);
-    return `<a class="dl ${l.variant === "primary" ? "primary" : ""}" href="${esc(l.url || "#")}" target="_blank" rel="noopener noreferrer">${ico}${esc(pick(l, "label"))}${tail}</a>`;
+    return `<a class="dl ${l.variant === "primary" ? "primary" : ""}${l.icon === "npm" ? " npm" : ""}" href="${esc(l.url || "#")}" target="_blank" rel="noopener noreferrer">${ico}${esc(pick(l, "label"))}${tail}</a>`;
   }).join("");
   const tut = it.tutorial && it.tutorial.url
     ? `<a class="dl ghost" href="${esc(it.tutorial.url)}" target="_blank" rel="noopener noreferrer">${esc(pick(it.tutorial, "label") || T("guide"))}</a>`
