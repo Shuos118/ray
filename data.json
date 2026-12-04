@@ -2,7 +2,25 @@
   "site": {
     "brand": "ray",
     "title": "Ray的个人主页",
+    "title_tw": "Ray 的個人主頁",
+    "title_en": "Ray's Homepage",
+    "title_ja": "Ray のホームページ",
+    "title_ko": "Ray의 홈페이지",
+    "title_de": "Rays Startseite",
+    "title_fr": "Page d'accueil de Ray",
+    "title_es": "Página de Ray",
+    "title_ru": "Домашняя страница Ray",
+    "title_pt": "Página do Ray",
     "subtitle": "个人主页",
+    "subtitle_tw": "個人主頁",
+    "subtitle_en": "Homepage",
+    "subtitle_ja": "ホームページ",
+    "subtitle_ko": "홈페이지",
+    "subtitle_de": "Startseite",
+    "subtitle_fr": "Accueil",
+    "subtitle_es": "Inicio",
+    "subtitle_ru": "Главная",
+    "subtitle_pt": "Início",
     "lede": "同步 GitHub 更新",
     "lede_tw": "同步 GitHub 更新",
     "lede_en": "Synced from GitHub",
@@ -16,9 +34,24 @@
   },
 
   "categories": [
-    { "id": "magisk", "name": "Magisk模块" },
-    { "id": "lsposed", "name": "LSPosed模块" },
-    { "id": "dsh", "name": "DSH插件" }
+    {
+      "id": "magisk", "name": "Magisk模块",
+      "name_tw": "Magisk 模組", "name_en": "Magisk Modules", "name_ja": "Magisk モジュール",
+      "name_ko": "Magisk 모듈", "name_de": "Magisk-Module", "name_fr": "Modules Magisk",
+      "name_es": "Módulos Magisk", "name_ru": "Модули Magisk", "name_pt": "Módulos Magisk"
+    },
+    {
+      "id": "lsposed", "name": "LSPosed模块",
+      "name_tw": "LSPosed 模組", "name_en": "LSPosed Modules", "name_ja": "LSPosed モジュール",
+      "name_ko": "LSPosed 모듈", "name_de": "LSPosed-Module", "name_fr": "Modules LSPosed",
+      "name_es": "Módulos LSPosed", "name_ru": "Модули LSPosed", "name_pt": "Módulos LSPosed"
+    },
+    {
+      "id": "dsh", "name": "DSH插件",
+      "name_tw": "DSH 外掛", "name_en": "DSH Plugins", "name_ja": "DSH プラグイン",
+      "name_ko": "DSH 플러그인", "name_de": "DSH-Plugins", "name_fr": "Plugins DSH",
+      "name_es": "Complementos DSH", "name_ru": "Плагины DSH", "name_pt": "Plugins DSH"
+    }
   ],
 
   "places": [

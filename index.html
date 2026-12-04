@@ -303,7 +303,25 @@ const DEFAULT_DATA = {
   site: {
     brand: "ray",
     title: "Ray的个人主页",
+    title_tw: "Ray 的個人主頁",
+    title_en: "Ray's Homepage",
+    title_ja: "Ray のホームページ",
+    title_ko: "Ray의 홈페이지",
+    title_de: "Rays Startseite",
+    title_fr: "Page d'accueil de Ray",
+    title_es: "Página de Ray",
+    title_ru: "Домашняя страница Ray",
+    title_pt: "Página do Ray",
     subtitle: "个人主页",
+    subtitle_tw: "個人主頁",
+    subtitle_en: "Homepage",
+    subtitle_ja: "ホームページ",
+    subtitle_ko: "홈페이지",
+    subtitle_de: "Startseite",
+    subtitle_fr: "Accueil",
+    subtitle_es: "Inicio",
+    subtitle_ru: "Главная",
+    subtitle_pt: "Início",
     lede: "同步 GitHub 更新",
     lede_tw: "同步 GitHub 更新",
     lede_en: "Synced from GitHub",
@@ -320,9 +338,9 @@ const DEFAULT_DATA = {
     { name: "Telegram", url: "https://t.me/ray_shuo" }
   ],
   categories: [
-    { id: "magisk", name: "Magisk模块" },
-    { id: "lsposed", name: "LSPosed模块" },
-    { id: "dsh", name: "DSH插件" }
+    { id: "magisk", name: "Magisk模块", name_tw: "Magisk 模組", name_en: "Magisk Modules", name_ja: "Magisk モジュール", name_ko: "Magisk 모듈", name_de: "Magisk-Module", name_fr: "Modules Magisk", name_es: "Módulos Magisk", name_ru: "Модули Magisk", name_pt: "Módulos Magisk" },
+    { id: "lsposed", name: "LSPosed模块", name_tw: "LSPosed 模組", name_en: "LSPosed Modules", name_ja: "LSPosed モジュール", name_ko: "LSPosed 모듈", name_de: "LSPosed-Module", name_fr: "Modules LSPosed", name_es: "Módulos LSPosed", name_ru: "Модули LSPosed", name_pt: "Módulos LSPosed" },
+    { id: "dsh", name: "DSH插件", name_tw: "DSH 外掛", name_en: "DSH Plugins", name_ja: "DSH プラグイン", name_ko: "DSH 플러그인", name_de: "DSH-Plugins", name_fr: "Plugins DSH", name_es: "Complementos DSH", name_ru: "Плагины DSH", name_pt: "Plugins DSH" }
   ],
   places: [
     { name: "GitHub", url: "https://github.com/Shuos118" }
@@ -507,11 +525,25 @@ let langMode = store.get("yh-lang") || "auto";
 let lang = langMode === "auto" ? detectLang() : langMode;
 
 const T = (k) => (I18N[lang] || I18N.zh)[k];
-/* 数据里用 title_ja / desc_en 这种后缀提供译文，缺省回落到原文 */
+
+/* 品牌词自动翻译：这样加资源时不用给"迅雷""酷安"逐个写 label_en */
+const BRAND = {
+  "迅雷": { tw: "迅雷", en: "Xunlei", ja: "Xunlei", ko: "Xunlei", de: "Xunlei", fr: "Xunlei", es: "Xunlei", ru: "Xunlei", pt: "Xunlei" },
+  "夸克": { tw: "夸克", en: "Quark", ja: "Quark", ko: "Quark", de: "Quark", fr: "Quark", es: "Quark", ru: "Quark", pt: "Quark" },
+  "百度网盘": { tw: "百度網盤", en: "Baidu Netdisk", ja: "Baidu Netdisk", ko: "Baidu Netdisk", de: "Baidu Netdisk", fr: "Baidu Netdisk", es: "Baidu Netdisk", ru: "Baidu Netdisk", pt: "Baidu Netdisk" },
+  "阿里云盘": { tw: "阿里雲盤", en: "Alibaba Cloud Drive", ja: "Alibaba Cloud Drive", ko: "Alibaba Cloud Drive", de: "Alibaba Cloud Drive", fr: "Alibaba Cloud Drive", es: "Alibaba Cloud Drive", ru: "Alibaba Cloud Drive", pt: "Alibaba Cloud Drive" },
+  "酷安": { tw: "酷安", en: "Coolapk", ja: "Coolapk", ko: "Coolapk", de: "Coolapk", fr: "Coolapk", es: "Coolapk", ru: "Coolapk", pt: "Coolapk" },
+  "B 站": { tw: "B 站", en: "Bilibili", ja: "Bilibili", ko: "Bilibili", de: "Bilibili", fr: "Bilibili", es: "Bilibili", ru: "Bilibili", pt: "Bilibili" }
+};
+
+/* 取值顺序：xxx_语言 → 品牌词字典 → 原文 */
 const pick = (o, k) => {
   if (!o) return "";
   const v = o[k + "_" + lang];
-  return (v !== undefined && v !== "") ? v : o[k];
+  if (v !== undefined && v !== "") return v;
+  const base = o[k];
+  if (lang !== "zh" && typeof base === "string" && BRAND[base] && BRAND[base][lang]) return BRAND[base][lang];
+  return base;
 };
 
 function applyLang() {
